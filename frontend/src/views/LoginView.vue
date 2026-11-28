@@ -1,10 +1,11 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { limparSessao, salvarSessao } from '../sessao.js';
+import { useApi } from '../api.js';
+import { salvarSessao } from '../sessao.js';
 
 const router = useRouter();
-const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/+$/, '');
+const requisitar = useApi();
 const email = ref('');
 const senha = ref('');
 const mensagem = ref('');
@@ -17,13 +18,12 @@ async function entrar() {
   mensagem.value = '';
 
   try {
-    const resposta = await fetch(`${apiUrl}/api/auth/login`, {
+    const resposta = await requisitar('/api/auth/login', {
+      autenticada: false,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email.value, senha: senha.value }),
     });
-
-    if (resposta.status === 401) limparSessao();
 
     const dados = await resposta.json();
     if (!resposta.ok) {
