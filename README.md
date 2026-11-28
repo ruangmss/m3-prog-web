@@ -2,6 +2,11 @@
 
 Aplicação web de gestão de vendas com Vue 3 no frontend e Node.js, Express e MySQL no backend. Vendedores consultam suas próprias vendas. Administradores consultam todas as vendas e seus detalhes.
 
+## Alunos
+
+- Anderson Marques
+- Ruan Gomes
+
 ## Configurar e iniciar o backend
 
 Use Node.js 24 com npm e uma instância do MySQL 8 em execução. Os comandos abaixo são para PowerShell, na raiz do repositório.
