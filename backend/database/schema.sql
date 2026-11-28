@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS gestao_vendas CHARACTER SET utf8mb4;
+USE gestao_vendas;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  senha_hash VARCHAR(255) NOT NULL,
+  papel ENUM('vendedor', 'admin') NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS vendas (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cliente VARCHAR(150) NOT NULL,
+  valor DECIMAL(10, 2) NOT NULL,
+  data DATE NOT NULL,
+  vendedor_id INT UNSIGNED NOT NULL,
+  CONSTRAINT fk_vendas_vendedor FOREIGN KEY (vendedor_id) REFERENCES usuarios (id)
+) ENGINE=InnoDB;

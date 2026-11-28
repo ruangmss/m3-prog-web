@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --env-file-if-exists=.env --watch src/server.js"
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "db:seed": "node --env-file-if-exists=.env database/seed.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
