@@ -61,6 +61,18 @@ O seed cria cinco vendas para Ana e cinco para Bruno em um banco vazio.
 
 O login recebe `email` e `senha` em JSON. Retorna `400` para campos ausentes, `401` para credenciais inválidas e `200` com `{ token, usuario }` no sucesso. O token expira em uma hora. Na rota de detalhes, um admin recebe `400` para ID inválido ou `404` se a venda não existir.
 
+### Thunder Client
+
+A [coleção de testes do Thunder Client](backend/tests/thunder-collection_gestao-vendas.json) contém 15 requisições. Antes de executar, carregue o seed e inicie a API em `http://localhost:3000`.
+
+1. No VS Code, abra **Thunder Client → Collections → ⋯ → Import** e selecione o JSON da coleção.
+2. Na aba **Env**, crie um ambiente chamado `M3 Local` e selecione **Set Active** no menu dele. Os testes salvam nesse ambiente os tokens e o ID de uma venda da Ana.
+3. Execute a coleção inteira na ordem numerada. Para enviar as requisições uma por uma, siga a mesma ordem para que as variáveis estejam disponíveis quando forem usadas.
+
+Os testes conferem o login com credenciais válidas e inválidas, a listagem por perfil e o acesso aos detalhes. Eles também verificam o `403` quando a vendedora tenta consultar uma venda própria, o `400` para um ID inválido e o `404` para uma venda inexistente.
+
+### PowerShell
+
 Com a API rodando, abra outro terminal e faça login como admin. O exemplo usa o token para listar as vendas e consultar a primeira da lista.
 
 ```powershell

@@ -1,0 +1,571 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Gestão de Vendas — Testes da API",
+  "collectionId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+  "dateExported": "2026-11-28T00:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000001",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "01. Login sem e-mail",
+      "url": "http://localhost:3000/api/auth/login",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": [
+          "{",
+          "  \"senha\": \"VendasM3-2026\"",
+          "}"
+        ]
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000002",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "02. Login sem senha",
+      "url": "http://localhost:3000/api/auth/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": [
+          "{",
+          "  \"email\": \"ana@gestaovendas.test\"",
+          "}"
+        ]
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000003",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "03. Login com senha incorreta",
+      "url": "http://localhost:3000/api/auth/login",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": [
+          "{",
+          "  \"email\": \"ana@gestaovendas.test\",",
+          "  \"senha\": \"senha-incorreta\"",
+          "}"
+        ]
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.mensagem",
+          "action": "equal",
+          "value": "E-mail ou senha inválidos."
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000004",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "04. Login com e-mail desconhecido",
+      "url": "http://localhost:3000/api/auth/login",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": [
+          "{",
+          "  \"email\": \"conta-inexistente@gestaovendas.test\",",
+          "  \"senha\": \"VendasM3-2026\"",
+          "}"
+        ]
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.mensagem",
+          "action": "equal",
+          "value": "E-mail ou senha inválidos."
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000005",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "05. Login como vendedor",
+      "url": "http://localhost:3000/api/auth/login",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": [
+          "{",
+          "  \"email\": \"ana@gestaovendas.test\",",
+          "  \"senha\": \"VendasM3-2026\"",
+          "}"
+        ]
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.usuario.papel",
+          "action": "equal",
+          "value": "vendedor"
+        },
+        {
+          "type": "res-body",
+          "custom": "",
+          "action": "notcontains",
+          "value": "senha_hash"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{tokenVendedor}}"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.usuario.id",
+          "action": "setto",
+          "value": "{{idVendedor}}"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000006",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "06. Login como admin",
+      "url": "http://localhost:3000/api/auth/login",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": [
+          "{",
+          "  \"email\": \"admin@gestaovendas.test\",",
+          "  \"senha\": \"VendasM3-2026\"",
+          "}"
+        ]
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.usuario.papel",
+          "action": "equal",
+          "value": "admin"
+        },
+        {
+          "type": "res-body",
+          "custom": "",
+          "action": "notcontains",
+          "value": "senha_hash"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{tokenAdmin}}"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000007",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "07. Lista sem token",
+      "url": "http://localhost:3000/api/vendas",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000008",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "08. Lista com token inválido",
+      "url": "http://localhost:3000/api/vendas",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer token-invalido"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000009",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "09. Lista do vendedor",
+      "url": "http://localhost:3000/api/vendas",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{tokenVendedor}}"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json | length",
+          "action": ">=",
+          "value": "5"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[0].vendedor_id",
+          "action": "equal",
+          "value": "{{idVendedor}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[1].vendedor_id",
+          "action": "equal",
+          "value": "{{idVendedor}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[2].vendedor_id",
+          "action": "equal",
+          "value": "{{idVendedor}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[3].vendedor_id",
+          "action": "equal",
+          "value": "{{idVendedor}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[4].vendedor_id",
+          "action": "equal",
+          "value": "{{idVendedor}}"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json[0].id",
+          "action": "setto",
+          "value": "{{idVendaVendedor}}"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000010",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "10. Lista do administrador",
+      "url": "http://localhost:3000/api/vendas",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{tokenAdmin}}"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json | length",
+          "action": ">=",
+          "value": "10"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[vendedor_nome=\"Ana Souza\"] | length",
+          "action": ">=",
+          "value": "5"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[vendedor_nome=\"Bruno Lima\"] | length",
+          "action": ">=",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000011",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "11. Detalhes sem token",
+      "url": "http://localhost:3000/api/vendas/{{idVendaVendedor}}",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000012",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "12. Vendedor tenta acessar a própria venda",
+      "url": "http://localhost:3000/api/vendas/{{idVendaVendedor}}",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{tokenVendedor}}"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000013",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "13. Admin consulta ID inválido",
+      "url": "http://localhost:3000/api/vendas/abc",
+      "method": "GET",
+      "sortNum": 130000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{tokenAdmin}}"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000014",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "14. Admin consulta venda inexistente",
+      "url": "http://localhost:3000/api/vendas/4294967295",
+      "method": "GET",
+      "sortNum": 140000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{tokenAdmin}}"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    },
+    {
+      "_id": "ceda5ca4-f68a-4a27-9a40-000000000015",
+      "colId": "ac1ed8c7-02df-4ee2-8d46-976570c688fa",
+      "containerId": "",
+      "name": "15. Admin consulta detalhes da venda",
+      "url": "http://localhost:3000/api/vendas/{{idVendaVendedor}}",
+      "method": "GET",
+      "sortNum": 150000,
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{tokenAdmin}}"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.id",
+          "action": "equal",
+          "value": "{{idVendaVendedor}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.vendedor_id",
+          "action": "equal",
+          "value": "{{idVendedor}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.vendedor_nome",
+          "action": "equal",
+          "value": "Ana Souza"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.vendedor_email",
+          "action": "equal",
+          "value": "ana@gestaovendas.test"
+        },
+        {
+          "type": "res-body",
+          "custom": "",
+          "action": "notcontains",
+          "value": "senha_hash"
+        }
+      ]
+    }
+  ]
+}
