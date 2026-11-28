@@ -45,12 +45,12 @@ async function popularBanco() {
     for (const { nome, email, papel, vendas } of usuarios) {
       const senhaHash = await bcrypt.hash(senhaDeTeste, 12);
 
-      // Se o e-mail já existir, o MySQL devolve o ID do usuário existente no insertId.
+      // Se o e-mail já existir, o MySQL devolve o ID do usuário existente no insertId e não gera um novo usuário
       const [resultado] = await conexao.execute(
         `INSERT INTO usuarios (nome, email, senha_hash, papel)
          VALUES (?, ?, ?, ?)
          ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)`,
-        [nome, email, senhaHash, papel],
+        [(nome, email, senhaHash, papel)],
       );
 
       for (const [cliente, valor, data] of vendas) {
@@ -60,6 +60,7 @@ async function popularBanco() {
           dadosVenda,
         );
 
+        // Se não possui vendas, insere
         if (vendasExistentes.length === 0) {
           await conexao.execute(
             'INSERT INTO vendas (cliente, valor, data, vendedor_id) VALUES (?, ?, ?, ?)',
