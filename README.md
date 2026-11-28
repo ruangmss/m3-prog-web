@@ -1,6 +1,6 @@
 # Gestão de Vendas — Trabalho M3
 
-API em Node.js, Express e MySQL para consultar vendas. Vendedores consultam suas próprias vendas. Administradores consultam todas as vendas e seus detalhes.
+Aplicação web de gestão de vendas com Vue 3 no frontend e Node.js, Express e MySQL no backend. Vendedores consultam suas próprias vendas. Administradores consultam todas as vendas e seus detalhes.
 
 ## Configurar e iniciar o backend
 
@@ -41,6 +41,30 @@ Use Node.js 24 com npm e uma instância do MySQL 8 em execução. Os comandos ab
 
    Por padrão, a API fica disponível em `http://localhost:3000`.
 
+## Configurar e iniciar o frontend
+
+Mantenha o backend rodando e abra outro terminal PowerShell na raiz do repositório.
+
+1. Instale as dependências do frontend.
+
+   ```powershell
+   npm.cmd ci --prefix frontend
+   ```
+
+2. Se `frontend/.env` ainda não existir, copie o arquivo de exemplo.
+
+   ```powershell
+   Copy-Item frontend/.env.example frontend/.env
+   ```
+
+   A variável `VITE_API_URL` aponta para a API. O valor padrão é `http://localhost:3000`. Se mudar a porta do backend, atualize o valor em `frontend/.env` e reinicie o Vite.
+
+3. Inicie o frontend e abra [http://localhost:5173](http://localhost:5173) no navegador.
+
+   ```powershell
+   npm.cmd --prefix frontend run dev
+   ```
+
 ## Contas de teste
 
 | E-mail | Senha | Papel |
@@ -50,6 +74,21 @@ Use Node.js 24 com npm e uma instância do MySQL 8 em execução. Os comandos ab
 | `bruno@gestaovendas.test` | `VendasM3-2026` | `vendedor` |
 
 O seed cria cinco vendas para Ana e cinco para Bruno em um banco vazio.
+
+## Verificação manual no navegador
+
+Com os dois servidores rodando e os dados do seed carregados, use as contas da tabela acima.
+
+| Cenário | Ação | Resultado esperado |
+| --- | --- | --- |
+| Visitante | Abra `/vendas` em uma aba anônima. | O Vue redireciona para `/login`. |
+| Credenciais inválidas | Tente entrar com o e-mail da Ana e uma senha incorreta. | O formulário exibe a mensagem de erro. |
+| Vendedor | Entre como Ana e recarregue `/vendas`. | A sessão permanece na aba. A lista mostra somente as cinco vendas da Ana, sem links de detalhes. |
+| Detalhes como vendedor | Com a sessão da Ana, abra `/vendas/1` diretamente. | O Vue volta para `/vendas` e mostra o aviso de acesso negado. |
+| Administrador | Saia, entre como admin e clique em **Ver detalhes** em uma venda. | A lista mostra as dez vendas com os nomes dos vendedores. Os detalhes incluem os dados da venda e o nome e e-mail do responsável. |
+| Venda inexistente | Com a sessão de admin, abra `/vendas/4294967295`. | A tela mostra **Venda não encontrada** e oferece um link para a lista. |
+| Logout | Na listagem, clique em **Sair** e tente abrir `/vendas` de novo. | A sessão é apagada e o Vue retorna ao login. |
+| Sessão expirada | Entre e recarregue `/vendas` depois de uma hora. | A API devolve `401`, a sessão é apagada e o Vue retorna ao login. |
 
 ## Testar a API
 
