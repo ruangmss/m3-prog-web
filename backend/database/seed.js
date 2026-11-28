@@ -50,7 +50,7 @@ async function popularBanco() {
         `INSERT INTO usuarios (nome, email, senha_hash, papel)
          VALUES (?, ?, ?, ?)
          ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)`,
-        [(nome, email, senhaHash, papel)],
+        [nome, email, senhaHash, papel],
       );
 
       for (const [cliente, valor, data] of vendas) {
