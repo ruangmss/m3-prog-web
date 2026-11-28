@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { useApi } from '../api.js';
+import { formatarData, formatarMoeda } from '../formatacao.js';
 import { lerSessao, limparSessao } from '../sessao.js';
 
 const route = useRoute();
@@ -12,8 +13,6 @@ const admin = usuario?.papel === 'admin';
 const vendas = ref([]);
 const carregando = ref(true);
 const erro = ref('');
-const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const dataBrasileira = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
 
 async function carregarVendas() {
   try {
@@ -74,8 +73,8 @@ onMounted(carregarVendas);
         <tbody>
           <tr v-for="venda in vendas" :key="venda.id">
             <td>{{ venda.cliente }}</td>
-            <td>{{ moeda.format(venda.valor) }}</td>
-            <td>{{ dataBrasileira.format(new Date(venda.data)) }}</td>
+            <td>{{ formatarMoeda(venda.valor) }}</td>
+            <td>{{ formatarData(venda.data) }}</td>
             <td v-if="admin">{{ venda.vendedor_nome }}</td>
             <td v-if="admin">
               <RouterLink :to="`/vendas/${venda.id}`">Ver detalhes</RouterLink>
