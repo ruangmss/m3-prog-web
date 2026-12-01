@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { lerSessao } from './sessao.js';
 import LoginView from './views/LoginView.vue';
+import NaoEncontradoView from './views/NaoEncontradoView.vue';
 import VendasView from './views/VendasView.vue';
 import VendaDetalhesView from './views/VendaDetalhesView.vue';
 
@@ -19,6 +20,7 @@ const router = createRouter({
       component: VendaDetalhesView,
       meta: { papeis: ['admin'] },
     },
+    { path: '/:pathMatch(.*)*', component: NaoEncontradoView },
   ],
 });
 
